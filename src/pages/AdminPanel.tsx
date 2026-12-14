@@ -947,7 +947,32 @@ const AdminPanel = () => {
         {/* Main content */}
         <main className="flex-1 min-w-0">
           <div className="container mx-auto px-4 py-8">
-            {activeSection === "events" && <EventsManager />}
+            {activeSection === "events" && (<>
+              <EventsManager />
+              <div className="bg-card border border-border rounded-md p-4 mt-6 max-w-xl">
+                <h2 className="font-display font-bold text-foreground text-sm mb-3">Bandeau défilant d'annonce</h2>
+                <label className="flex items-center gap-2 text-sm font-body mb-3 cursor-pointer">
+                  <input type="checkbox" checked={annEnabled} onChange={(e) => setAnnEnabled(e.target.checked)} className="w-4 h-4 accent-current" />
+                  Afficher le bandeau sur l'accueil
+                </label>
+                <div className="flex gap-3">
+                  <input
+                    type="text"
+                    value={annText}
+                    onChange={(e) => setAnnText(e.target.value)}
+                    placeholder="Ex. : Le magasin est ouvert tous les dimanches du mois de décembre"
+                    className="flex-1 bg-muted border border-border rounded-sm px-4 py-2 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
+                  />
+                  <button
+                    onClick={handleSaveAnnouncement}
+                    disabled={annSaving}
+                    className="px-4 py-2 bg-foreground text-background font-body font-medium rounded-sm text-sm hover:opacity-85 transition-all disabled:opacity-50"
+                  >
+                    {annSaving ? "…" : "Enregistrer"}
+                  </button>
+                </div>
+              </div>
+            </>)}
             <input ref={importFileRef} type="file" accept=".csv,text/csv" onChange={handleCsvImport} className="hidden" />
             {activeSection === "special" && (<>
               <SpecialActions
@@ -957,29 +982,6 @@ const AdminPanel = () => {
                 webpMigrating={webpMigrating}
                 webpProgress={webpProgress}
               />
-        <div className="bg-card border border-border rounded-md p-4 mt-4 max-w-xl">
-          <h2 className="font-display font-bold text-foreground text-sm mb-3">Bandeau défilant d'annonce</h2>
-          <label className="flex items-center gap-2 text-sm font-body mb-3 cursor-pointer">
-            <input type="checkbox" checked={annEnabled} onChange={(e) => setAnnEnabled(e.target.checked)} className="w-4 h-4 accent-current" />
-            Afficher le bandeau sur l'accueil
-          </label>
-          <div className="flex gap-3">
-            <input
-              type="text"
-              value={annText}
-              onChange={(e) => setAnnText(e.target.value)}
-              placeholder="Ex. : Le magasin est ouvert tous les dimanches du mois de décembre"
-              className="flex-1 bg-muted border border-border rounded-sm px-4 py-2 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
-            />
-            <button
-              onClick={handleSaveAnnouncement}
-              disabled={annSaving}
-              className="px-4 py-2 bg-foreground text-background font-body font-medium rounded-sm text-sm hover:opacity-85 transition-all disabled:opacity-50"
-            >
-              {annSaving ? "…" : "Enregistrer"}
-            </button>
-          </div>
-        </div>
             </>)}
             {activeSection === "video" && (<>
         <div className="bg-card border border-border rounded-md p-4 mb-8">
