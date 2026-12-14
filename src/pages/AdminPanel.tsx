@@ -111,6 +111,29 @@ const AdminPanel = () => {
     if (data) setVideoUrl(data.value);
   };
 
+  const [annEnabled, setAnnEnabled] = useState(false);
+  const [annText, setAnnText] = useState("");
+  const [annSaving, setAnnSaving] = useState(false);
+
+  useEffect(() => {
+    supabase.from("site_settings").select("key,value").in("key", ["announcement_enabled", "announcement_text"]).then(({ data }) => {
+      (data ?? []).forEach((r) => {
+        if (r.key === "announcement_enabled") setAnnEnabled(r.value === "true");
+        if (r.key === "announcement_text") setAnnText(r.value ?? "");
+      });
+    });
+  }, []);
+
+  const handleSaveAnnouncement = async () => {
+    setAnnSaving(true);
+    const { error } = await supabase.from("site_settings").upsert([
+      { key: "announcement_enabled", value: annEnabled ? "true" : "false" },
+      { key: "announcement_text", value: annText },
+    ], { onConflict: "key" });
+    setAnnSaving(false);
+    toast({ title: error ? "Erreur d'enregistrement" : "Bandeau défilant enregistré", variant: error ? "destructive" : undefined });
+  };
+
   const handleSaveVideo = async () => {
     setVideoSaving(true);
     await supabase.from("site_settings").update({ value: videoUrl }).eq("key", "gallery_video_url");
@@ -935,7 +958,7 @@ const AdminPanel = () => {
                 webpProgress={webpProgress}
               />
             )}
-            {activeSection === "video" && (
+            {activeSection === "video" && (<>
         <div className="bg-card border border-border rounded-md p-4 mb-8">
           <div className="flex items-center gap-2 mb-3">
             <Video className="w-4 h-4 text-accent" />
@@ -958,7 +981,30 @@ const AdminPanel = () => {
             </button>
           </div>
         </div>
-            )}
+        <div className="bg-card border border-border rounded-md p-4 mb-8">
+          <h2 className="font-display font-bold text-foreground text-sm mb-3">Bandeau défilant d'annonce</h2>
+          <label className="flex items-center gap-2 text-sm font-body mb-3 cursor-pointer">
+            <input type="checkbox" checked={annEnabled} onChange={(e) => setAnnEnabled(e.target.checked)} className="w-4 h-4 accent-current" />
+            Afficher le bandeau sur l'accueil
+          </label>
+          <div className="flex gap-3">
+            <input
+              type="text"
+              value={annText}
+              onChange={(e) => setAnnText(e.target.value)}
+              placeholder="Ex. : Le magasin est ouvert tous les dimanches du mois de décembre"
+              className="flex-1 bg-muted border border-border rounded-sm px-4 py-2 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
+            />
+            <button
+              onClick={handleSaveAnnouncement}
+              disabled={annSaving}
+              className="px-4 py-2 bg-foreground text-background font-body font-medium rounded-sm text-sm hover:opacity-85 transition-all disabled:opacity-50"
+            >
+              {annSaving ? "…" : "Enregistrer"}
+            </button>
+          </div>
+        </div>
+            </>)}
 
             {activeSection === "library" && (<>
         {/* Form Modal */}

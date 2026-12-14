@@ -5,6 +5,7 @@ import { Facebook, MapPin, ChevronDown, Calendar as CalendarIcon } from "lucide-
 import { supabase } from "@/integrations/supabase/client";
 import { formatEventDate } from "@/lib/formatEventDate";
 import { linkifyText } from "@/lib/linkify";
+import AnnouncementBanner from "@/components/AnnouncementBanner";
 
 type FeaturedEvent = {
   id: string;
@@ -32,8 +33,11 @@ const HeroSection = () => {
 
   return (
     <section id="accueil" className="relative min-h-screen flex flex-col">
+      <div className="pt-20">
+        <AnnouncementBanner />
+      </div>
       {/* Top - Content */}
-      <div className="relative flex-1 flex items-center justify-center bg-background pt-20 pb-2 md:pb-4">
+      <div className="relative flex-1 flex items-center justify-center bg-background pt-4 pb-2 md:pb-4">
         <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
           <h1 className="mb-3 animate-fade-in-up">
             <img src={logoText} alt="Divinyl" className="h-20 md:h-32 mx-auto" width={503} height={128} />
