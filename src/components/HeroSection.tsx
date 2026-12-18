@@ -32,26 +32,26 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section id="accueil" className="relative min-h-screen flex flex-col">
-      <div className="pt-20">
+    <section id="accueil" className="relative min-h-[90svh] flex flex-col">
+      <div className="pt-16">
         <AnnouncementBanner />
       </div>
       {/* Top - Content */}
-      <div className="relative flex-1 flex items-center justify-center bg-background pt-4 pb-2 md:pb-4">
+      <div className="relative flex-1 flex items-center justify-center bg-background pt-2 pb-1 md:pb-2">
         <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
-          <h1 className="mb-3 animate-fade-in-up">
+          <h1 className="mb-2 animate-fade-in-up">
             <img src={logoText} alt="Divinyl" className="h-20 md:h-32 mx-auto" width={503} height={128} />
           </h1>
-          <div className="w-16 h-0.5 bg-accent mx-auto mb-4 animate-fade-in-up" style={{ animationDelay: "0.15s" }} />
+          <div className="w-16 h-0.5 bg-accent mx-auto mb-3 animate-fade-in-up" style={{ animationDelay: "0.15s" }} />
           <p className="text-lg md:text-xl font-body text-muted-foreground tracking-[0.2em] uppercase animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
             Disquaire & Hi-Fi Vintage
           </p>
-          <p className="text-sm font-body text-muted-foreground/70 flex items-center justify-center gap-1.5 mt-3 animate-fade-in-up" style={{ animationDelay: "0.35s" }}>
+          <p className="text-sm font-body text-muted-foreground/70 flex items-center justify-center gap-1.5 mt-2 animate-fade-in-up" style={{ animationDelay: "0.35s" }}>
             <MapPin className="w-3.5 h-3.5 text-accent" />
             Nemours (77) — Seine-et-Marne
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-in-up" style={{ animationDelay: "0.45s" }}>
+          <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-in-up" style={{ animationDelay: "0.45s" }}>
             <a
               href="#vinyles"
               className="inline-block px-8 py-3 bg-foreground text-background font-body font-semibold rounded-sm tracking-wide uppercase text-sm hover:opacity-85 transition-all duration-300"
